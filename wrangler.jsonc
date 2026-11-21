@@ -1,9 +1,23 @@
 {
   "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
   "name": "hartlink",
-  "compatibility_date": "2026-10-20",
+  "compatibility_date": "2026-11-21",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "main": "server/worker.ts",
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  },
+  "keep_vars": true,
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
 }

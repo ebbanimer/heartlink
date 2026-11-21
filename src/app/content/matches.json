@@ -1,0 +1,34 @@
+[
+  {
+    "question": "Our next mini escape?",
+    "options": ["Beach at sunset", "Cabin in the woods"]
+  },
+  {
+    "question": "Choose our perfect evening",
+    "options": ["Cook together", "Go out for dinner"]
+  },
+  {
+    "question": "Who are we on holiday?",
+    "options": ["Plan every stop", "See where we end up"]
+  },
+  {
+    "question": "Our dream shared skill?",
+    "options": ["Dancing", "Cooking"]
+  },
+  {
+    "question": "Pick a little adventure",
+    "options": ["Try something new", "Revisit a favourite"]
+  },
+  {
+    "question": "Our rainy-day date?",
+    "options": ["Movies and snacks", "Games and a challenge"]
+  },
+  {
+    "question": "Which would we survive?",
+    "options": ["A camping trip", "A dance competition"]
+  },
+  {
+    "question": "Choose a long-distance date",
+    "options": ["Cook the same meal", "Play a silly game"]
+  }
+]

@@ -1,0 +1,726 @@
+{
+  "who-knows": [
+    {
+      "id": "who-knows-preferences-1",
+      "category": "preferences",
+      "question": "My ideal free hour starts with…",
+      "options": ["A walk", "A book", "A snack", "A nap"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-preferences-2",
+      "category": "preferences",
+      "question": "The tiny treat I would choose…",
+      "options": [
+        "Coffee or tea",
+        "Something sweet",
+        "A favourite song",
+        "A peaceful moment"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-preferences-3",
+      "category": "preferences",
+      "question": "For a spontaneous date I pick…",
+      "options": ["A picnic", "A café", "A museum", "A game night"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-preferences-4",
+      "category": "preferences",
+      "question": "My perfect holiday pace is…",
+      "options": [
+        "Lots of exploring",
+        "One activity a day",
+        "Mostly relaxing",
+        "Completely unplanned"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-preferences-5",
+      "category": "preferences",
+      "question": "When I pick the film I want…",
+      "options": ["A comedy", "An adventure", "A mystery", "A cosy favourite"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-preferences-6",
+      "category": "preferences",
+      "question": "My ideal breakfast is…",
+      "options": [
+        "Sweet",
+        "Savoury",
+        "Just a drink",
+        "Something different every day"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-preferences-7",
+      "category": "preferences",
+      "question": "The small surprise I would enjoy…",
+      "options": [
+        "A kind note",
+        "A favourite snack",
+        "A tiny outing",
+        "Time with no interruptions"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-preferences-8",
+      "category": "preferences",
+      "question": "If I could learn a hobby tomorrow…",
+      "options": ["Music", "Cooking", "Art", "A sport"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-habits-1",
+      "category": "habits",
+      "question": "When there is a new board game I…",
+      "options": [
+        "Read all the rules",
+        "Learn while playing",
+        "Ask for a demonstration",
+        "Make up a practice round"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-habits-2",
+      "category": "habits",
+      "question": "When I hear a great new song I…",
+      "options": [
+        "Play it on repeat",
+        "Share it immediately",
+        "Add it to a playlist",
+        "Look up the artist"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-habits-3",
+      "category": "habits",
+      "question": "When we travel I most enjoy…",
+      "options": [
+        "Choosing food",
+        "Finding places",
+        "Taking photos",
+        "Meeting people"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-habits-4",
+      "category": "habits",
+      "question": "On a rainy day I naturally reach for…",
+      "options": ["A blanket", "A book", "A game", "A raincoat"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-habits-5",
+      "category": "habits",
+      "question": "When I have a spare ten minutes I…",
+      "options": [
+        "Tidy something",
+        "Have a drink",
+        "Listen to something",
+        "Do nothing for a moment"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-habits-6",
+      "category": "habits",
+      "question": "When I choose a route I prefer…",
+      "options": ["The quickest", "The prettiest", "The quietest", "A new one"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-habits-7",
+      "category": "habits",
+      "question": "At a restaurant I usually…",
+      "options": [
+        "Pick a favourite",
+        "Try something new",
+        "Ask for advice",
+        "Share a few things"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-habits-8",
+      "category": "habits",
+      "question": "At the end of a good day I want…",
+      "options": [
+        "A chat",
+        "A quiet cuddle if welcome",
+        "A little activity",
+        "Some calm time"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-memories-1",
+      "category": "memories",
+      "question": "Which type of shared day would I love to repeat?",
+      "options": [
+        "A trip",
+        "A cosy day in",
+        "A spontaneous outing",
+        "A celebration"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-memories-2",
+      "category": "memories",
+      "question": "The memory I most often revisit has…",
+      "options": [
+        "A funny moment",
+        "A beautiful view",
+        "A great conversation",
+        "A delicious meal"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-memories-3",
+      "category": "memories",
+      "question": "My favourite way to keep a memory…",
+      "options": ["A photo", "A little keepsake", "A story", "A song"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-memories-4",
+      "category": "memories",
+      "question": "The kind of first impression I remember most…",
+      "options": ["A smile", "A joke", "A kind gesture", "A surprising detail"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-memories-5",
+      "category": "memories",
+      "question": "An ordinary moment that stays with me…",
+      "options": [
+        "Making food",
+        "Walking somewhere",
+        "Talking late",
+        "Laughing at nothing"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-memories-6",
+      "category": "memories",
+      "question": "Which memory-making plan would I choose?",
+      "options": [
+        "A photo walk",
+        "A new recipe",
+        "An unfamiliar place",
+        "A little tradition"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-memories-7",
+      "category": "memories",
+      "question": "For a memory wall I would add…",
+      "options": ["A silly photo", "A map", "A note", "A ticket or token"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-memories-8",
+      "category": "memories",
+      "question": "The part of a trip I tend to remember…",
+      "options": [
+        "The food",
+        "The journey",
+        "The people",
+        "The unexpected bits"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-dreams-1",
+      "category": "dreams",
+      "question": "A shared skill I would love us to learn…",
+      "options": ["Dancing", "Cooking", "A language", "Making something"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-dreams-2",
+      "category": "dreams",
+      "question": "A tiny adventure I would choose…",
+      "options": [
+        "A sunrise outing",
+        "A mystery day trip",
+        "A new class",
+        "A no-plans afternoon"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-dreams-3",
+      "category": "dreams",
+      "question": "A dream month away would be…",
+      "options": [
+        "By the sea",
+        "In a city",
+        "In the countryside",
+        "Moving from place to place"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-dreams-4",
+      "category": "dreams",
+      "question": "An ideal new tradition would involve…",
+      "options": [
+        "Food",
+        "Exploring",
+        "A cosy evening",
+        "A creative challenge"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-dreams-5",
+      "category": "dreams",
+      "question": "An activity I want to get better at…",
+      "options": [
+        "Something physical",
+        "Something creative",
+        "Something practical",
+        "Something musical"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-dreams-6",
+      "category": "dreams",
+      "question": "My dream little corner of home has…",
+      "options": ["Plants", "Books", "Art", "A comfortable seat"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-dreams-7",
+      "category": "dreams",
+      "question": "For a future weekend I would save time for…",
+      "options": ["An adventure", "A project", "Seeing people", "Rest"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-dreams-8",
+      "category": "dreams",
+      "question": "One imaginary day with no obligations…",
+      "options": [
+        "Go somewhere new",
+        "Make something",
+        "Spend time together",
+        "Rest completely"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    }
+  ],
+  "same-brain": [
+    {
+      "id": "same-brain-everyday-1",
+      "category": "everyday",
+      "question": "Start the day?",
+      "options": ["Slow morning", "Straight into it"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-everyday-2",
+      "category": "everyday",
+      "question": "Rainy afternoon?",
+      "options": ["Stay cosy", "Head outside"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-everyday-3",
+      "category": "everyday",
+      "question": "Background sound?",
+      "options": ["Music", "Peace and quiet"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-everyday-4",
+      "category": "everyday",
+      "question": "Snack choice?",
+      "options": ["Sweet", "Savoury"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-everyday-5",
+      "category": "everyday",
+      "question": "A little break?",
+      "options": ["A walk", "A seat in the sun"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-everyday-6",
+      "category": "everyday",
+      "question": "Make a plan?",
+      "options": ["Ahead of time", "See how we feel"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-everyday-7",
+      "category": "everyday",
+      "question": "Evening activity?",
+      "options": ["Film", "Game"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-everyday-8",
+      "category": "everyday",
+      "question": "Pick a drink?",
+      "options": ["Something warm", "Something cold"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-everyday-9",
+      "category": "everyday",
+      "question": "An empty weekend?",
+      "options": ["Fill it up", "Keep it open"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-everyday-10",
+      "category": "everyday",
+      "question": "A good conversation?",
+      "options": ["While walking", "While sitting"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-adventure-1",
+      "category": "adventure",
+      "question": "Our getaway?",
+      "options": ["Beach", "City"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-adventure-2",
+      "category": "adventure",
+      "question": "New destination?",
+      "options": ["Familiar comfort", "Somewhere new"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-adventure-3",
+      "category": "adventure",
+      "question": "Travel light?",
+      "options": ["One small bag", "Be prepared"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-adventure-4",
+      "category": "adventure",
+      "question": "Choose our view?",
+      "options": ["Mountains", "Sea"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-adventure-5",
+      "category": "adventure",
+      "question": "Get around?",
+      "options": ["Walk", "Cycle"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-adventure-6",
+      "category": "adventure",
+      "question": "First stop?",
+      "options": ["Find food", "Explore"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-adventure-7",
+      "category": "adventure",
+      "question": "Take a memory?",
+      "options": ["Photos", "A little keepsake"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-adventure-8",
+      "category": "adventure",
+      "question": "Choose our pace?",
+      "options": ["Early start", "Slow start"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-adventure-9",
+      "category": "adventure",
+      "question": "A surprise activity?",
+      "options": ["Creative class", "Outdoor adventure"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-adventure-10",
+      "category": "adventure",
+      "question": "A free afternoon?",
+      "options": ["Take a detour", "Relax right here"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-date-night-1",
+      "category": "date-night",
+      "question": "Tonight’s date?",
+      "options": ["Go out", "Stay in"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-date-night-2",
+      "category": "date-night",
+      "question": "Dinner plan?",
+      "options": ["Cook together", "Try a café"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-date-night-3",
+      "category": "date-night",
+      "question": "Pick the mood?",
+      "options": ["Silly", "Cosy"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-date-night-4",
+      "category": "date-night",
+      "question": "After dinner?",
+      "options": ["A walk", "A game"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-date-night-5",
+      "category": "date-night",
+      "question": "Choose a soundtrack?",
+      "options": ["Old favourites", "New discoveries"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-date-night-6",
+      "category": "date-night",
+      "question": "A tiny challenge?",
+      "options": ["Draw each other", "Invent a recipe"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-date-night-7",
+      "category": "date-night",
+      "question": "End the evening?",
+      "options": ["Watch a film", "Talk with no screens"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-date-night-8",
+      "category": "date-night",
+      "question": "Date budget?",
+      "options": ["Free little adventure", "A small treat"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-date-night-9",
+      "category": "date-night",
+      "question": "Plan it?",
+      "options": ["Take turns surprising", "Choose together"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "same-brain-date-night-10",
+      "category": "date-night",
+      "question": "Something sweet?",
+      "options": ["Dessert", "A kind note"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    }
+  ]
+}

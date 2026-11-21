@@ -1,0 +1,110 @@
+[
+  {
+    "id": "mission-1",
+    "text": "Bring the word “penguin” into a normal conversation.",
+    "difficulty": "easy",
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "mission-2",
+    "text": "Give a hilariously serious review of an ordinary household object.",
+    "difficulty": "easy",
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "mission-3",
+    "text": "Invent a tiny celebration for finishing an everyday task.",
+    "difficulty": "easy",
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "mission-4",
+    "text": "Make up a silly word and see if your partner uses it too.",
+    "difficulty": "playful",
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "mission-5",
+    "text": "Create a two-line rhyme about today’s weather.",
+    "difficulty": "easy",
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "mission-6",
+    "text": "Give your partner a completely fictional royal title. Use it naturally.",
+    "difficulty": "easy",
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "mission-7",
+    "text": "Turn a mundane update into a dramatic news bulletin.",
+    "difficulty": "playful",
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "mission-8",
+    "text": "Describe an everyday object without saying its name and get your partner to guess it.",
+    "difficulty": "easy",
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "mission-9",
+    "text": "Slip a harmless pun into conversation with a perfectly straight face.",
+    "difficulty": "playful",
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "mission-10",
+    "text": "Get your partner to pick a theme song for a very ordinary activity.",
+    "difficulty": "easy",
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "mission-11",
+    "text": "Start an imaginary debate about which vegetable would make the best mayor.",
+    "difficulty": "playful",
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "mission-12",
+    "text": "Ask for your partner’s expert rating of a cloud, cup or cushion.",
+    "difficulty": "easy",
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  }
+]

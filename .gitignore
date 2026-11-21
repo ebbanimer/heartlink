@@ -1,3 +1,14 @@
 node_modules/
 dist/
 .sites/
+
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env*
+!.env.example
+
+.local/
+
+!.env.server.example
+.secrets/

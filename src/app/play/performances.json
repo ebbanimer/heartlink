@@ -1,0 +1,137 @@
+[
+  {
+    "id": "laugh-1",
+    "text": "Deliver a weather report for this room. Make it wildly dramatic.",
+    "quiet": false,
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "laugh-2",
+    "text": "Explain how to use a spoon as if it were a revolutionary invention.",
+    "quiet": false,
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "laugh-3",
+    "text": "Be a very polite robot with a buffering problem.",
+    "quiet": true,
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "laugh-4",
+    "text": "Give an acceptance speech for finding your own sock.",
+    "quiet": false,
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "laugh-5",
+    "text": "Silently react to an imaginary sandwich getting bigger and bigger.",
+    "quiet": true,
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "laugh-6",
+    "text": "Present a cushion as the most important museum exhibit in history.",
+    "quiet": false,
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "laugh-7",
+    "text": "Mime a tiny, very confused dinosaur looking for its glasses.",
+    "quiet": true,
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "laugh-8",
+    "text": "Give a solemn speech to an imaginary committee of rubber ducks.",
+    "quiet": false,
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "laugh-9",
+    "text": "Act out a dramatic slow-motion argument with a stubborn jar lid.",
+    "quiet": true,
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "laugh-10",
+    "text": "Describe your breakfast like a sports commentator.",
+    "quiet": false,
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "laugh-11",
+    "text": "Mime a magician whose invisible trick keeps going wrong.",
+    "quiet": true,
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "laugh-12",
+    "text": "Interview an imaginary houseplant about its busy week.",
+    "quiet": false,
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "laugh-13",
+    "text": "Silently pretend your hands belong to an overly enthusiastic orchestra conductor.",
+    "quiet": true,
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "laugh-14",
+    "text": "Pitch an ordinary mug as a luxury holiday destination.",
+    "quiet": false,
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  },
+  {
+    "id": "laugh-15",
+    "text": "Become a detective investigating a suspiciously ordinary banana.",
+    "quiet": true,
+    "version": 1,
+    "age": "all",
+    "locale": "en",
+    "sensitivity": "light"
+  }
+]

@@ -55,7 +55,7 @@ The last command updates ../Heartlink.html as a one-device preview. It cannot sy
 
 UI text is in src/app/copy.ts, ourCopy.ts and play/copy.ts. Appearance is in the header and Our → Appearance; system mode follows the device setting.
 
-Supabase Postgres holds production data. Cloudflare hosts the app/API and runs scheduled push notifications. Existing private device keys and partner invitations remain the identity model; these scripts do not enable Supabase Auth. The existing Worker name and browser storage keys are retained for continuity.
+Supabase Postgres holds production data. Cloudflare hosts the app/API and runs scheduled push notifications. Existing private device keys and partner invitations remain the identity model; these scripts do not enable Supabase Auth. The Worker name is heartlink; existing browser storage keys are retained for continuity.
 
 ## Cleanup
 

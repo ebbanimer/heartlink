@@ -280,7 +280,8 @@ main {
   line-height: 1.2;
 }
 .segments .selected {
-  background: white;
+  background: var(--accent);
+  color: var(--on-accent);
   box-shadow: 0 1px 5px var(--shadow);
 }
 .daily-card > .primary {

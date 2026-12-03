@@ -22,6 +22,7 @@ interface Env {
   DB: Database;
   DATABASE_URL?: string;
   DATABASE_CA?: string;
+  HYPERDRIVE?: { connectionString: string };
   ASSETS: Fetcher;
   VAPID_PUBLIC_KEY?: string;
   VAPID_PRIVATE_KEY?: string;
@@ -597,12 +598,16 @@ export default {
     let db = env.DB;
     try {
       if (!db) {
-        if (!env.DATABASE_URL)
+        if (!env.HYPERDRIVE && !env.DATABASE_URL)
           throw new ApiError(
             'The Supabase database is not configured yet.',
             503,
           );
-        db = connectDatabase(env.DATABASE_URL, env.DATABASE_CA);
+        db = connectDatabase(
+          env.HYPERDRIVE?.connectionString ?? env.DATABASE_URL!,
+          env.DATABASE_CA,
+          !!env.HYPERDRIVE,
+        );
       }
       return await handleApi(request, { ...env, DB: db });
     } catch (error) {
@@ -613,7 +618,15 @@ export default {
       )
         return json({ error: error.message }, error.status);
       console.error(
-        'Heartlink database request failed. Check the Supabase connection and migrations.',
+        'Heartlink database request failed.',
+        error instanceof Error
+          ? {
+              name: error.name,
+              code: String(
+                (error as Error & { code?: string }).code ?? 'unknown',
+              ),
+            }
+          : 'Unknown error',
       );
       return json(
         {
@@ -631,8 +644,12 @@ export default {
         let db = env.DB;
         try {
           if (!db) {
-            if (!env.DATABASE_URL) return;
-            db = connectDatabase(env.DATABASE_URL, env.DATABASE_CA);
+            if (!env.HYPERDRIVE && !env.DATABASE_URL) return;
+            db = connectDatabase(
+              env.HYPERDRIVE?.connectionString ?? env.DATABASE_URL!,
+              env.DATABASE_CA,
+              !!env.HYPERDRIVE,
+            );
           }
           await scheduled({ ...env, DB: db });
         } finally {

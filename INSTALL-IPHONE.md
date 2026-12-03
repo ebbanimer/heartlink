@@ -31,6 +31,6 @@ Use the header sun/moon button for a quick change, or Our → Appearance to sele
 
 ## Editing and updating
 
-Edit the code under src/app. Run tests and npm run deploy; pending Supabase migrations run before publishing. Keep the Worker name hartlink for the existing URL. The visible product name is Heartlink.
+Edit the code under src/app. Run tests and npm run deploy; pending Supabase migrations run before publishing. Keep the Worker name heartlink for the existing URL. The visible product name is Heartlink.
 
 The local preview supports simulated player switching for linked-phone games. Actual two-phone syncing and push delivery require the deployed backend and on-device testing.

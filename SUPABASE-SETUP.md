@@ -38,7 +38,7 @@ The initial SQL is in supabase/migrations/202611210001_heartlink.sql if you pref
     npm run deploy
     npm run db:publish
 
-Deploy checks both TypeScript projects, builds, applies pending Supabase migrations and publishes the Worker/assets. db:publish installs only DATABASE_URL as a Worker secret and removes its temporary file. Use the existing Worker named hartlink to retain your address. Open the HTTPS address after publishing the secret.
+Deploy checks both TypeScript projects, builds, applies pending Supabase migrations and publishes the Worker/assets. db:publish installs only DATABASE_URL as a Worker secret and removes its temporary file. Use the existing Worker named heartlink to retain your address. Open the HTTPS address after publishing the secret.
 
 For GitHub auto-deployment, also add DATABASE_URL as a secret in Cloudflare’s build settings. Build secrets and Worker runtime secrets are separate. Use npm run deploy as the deploy command. Do not commit .env.server to supply the build secret.
 
@@ -70,3 +70,11 @@ For SELF_SIGNED_CERT_IN_CHAIN, download the CA certificate from Supabase → Dat
     npm run db:setup
 
 The certificate helper copies only the CA and updates DATABASE_CA_FILE while preserving the existing connection string. It does not disable verification or install a system-wide certificate. The diagnostic checks network/TLS and runs SELECT 1 without changing database data. Do not download a certificate from an untrusted source or paste your database password into chat.
+
+## Current Cloudflare connection (December 2026)
+
+Production uses the HYPERDRIVE binding in wrangler.jsonc. The heartlink-database Hyperdrive configuration connects to Supabase with the uploaded Supabase CA and verify-full certificate verification. Query caching is disabled so partner updates are immediately visible. Keep this binding when deploying from GitHub.
+
+Local migration and check scripts still use .env.server and DATABASE_CA_FILE. If you change the database password or pooler address, update the origin credentials in Cloudflare > Hyperdrive > heartlink-database as well; npm run db:publish alone only changes the legacy Worker secret. Prepared statements are enabled for Hyperdrive and disabled for direct local pooler connections.
+
+See [Cloudflare custom CA support](https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/).

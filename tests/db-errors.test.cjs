@@ -20,3 +20,16 @@ test('database errors identify certificate, auth and network failures without ec
   assert.match(databaseError({ code: '28P01' }), /authentication/i);
   assert.match(databaseError({ code: 'CONNECT_TIMEOUT' }), /network/i);
 });
+
+test('Supabase tenant/user-not-found variants point to project status without echoing the private login', async () => {
+  const { databaseError } = await import('../scripts/db-errors.mjs');
+  for (const message of [
+    '(ENOTFOUND) tenant/user PRIVATE-LOGIN not found',
+    'Tenant or user not found',
+  ]) {
+    const result = databaseError({ code: 'XX000', message });
+    assert.match(result, /project is paused/i);
+    assert.match(result, /Transaction pooler/);
+    assert.ok(!result.includes('PRIVATE-LOGIN'));
+  }
+});

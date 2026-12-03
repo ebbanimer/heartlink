@@ -21,10 +21,16 @@ export function databaseError(error) {
     return 'The database certificate has expired. Download the current CA certificate from Supabase and check the computer clock.';
   if (code === 'ERR_TLS_CERT_ALTNAME_INVALID')
     return 'The TLS certificate does not match the hostname. Copy the exact pooler hostname from Supabase Connect.';
+  if (/tenant\s*(?:\/|or)\s*user\b.*?not\s+found/i.test(message))
+    return (
+      'Supabase could not find the configured project/login [' +
+      code +
+      ']. Check whether the project is paused and resume it in the dashboard. If it is active, copy its current Transaction pooler connection details again.'
+    );
   if (
     code === '28P01' ||
     code === '28000' ||
-    /password authentication failed|Tenant or user not found/i.test(message)
+    /password authentication failed/i.test(message)
   )
     return (
       'Database authentication failed [' +

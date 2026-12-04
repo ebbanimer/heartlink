@@ -595,5 +595,26 @@ test('date budgets support low, medium, high and unrestricted spending', () => {
   assert.ok(medium.some((idea) => idea.cost === 'medium'));
   assert.ok(medium.every((idea) => idea.cost !== 'high'));
   assert.ok(high.some((idea) => idea.cost === 'high'));
-  assert.deepEqual(dateIdeas({ ...p, budget: 'any' }), high);
+  assert.deepEqual(
+    dateIdeas({ ...p, budget: 'any' })
+      .map((i) => i.id)
+      .sort(),
+    high.map((i) => i.id).sort(),
+  );
+});
+
+test('chosen budget comes first and high-budget venue searches target upscale cafes and restaurants', () => {
+  for (const budget of ['low', 'medium', 'high']) {
+    const p = { ...DEFAULT_PREFERENCES, interests: ['food'], budget };
+    const ideas = dateIdeas(p);
+    assert.equal(ideas[0].cost, budget);
+    if (budget === 'high') {
+      const cafe = ideas.find((i) => i.id === 'coffee');
+      const restaurant = ideas.find((i) => i.id === 'restaurant');
+      assert.equal(cafe.cost, 'high');
+      assert.match(dateSearchQuery(cafe, p), /upscale cafes/);
+      assert.match(dateSearchQuery(restaurant, p), /fine dining restaurants/);
+      assert.doesNotMatch(dateSearchQuery(cafe, p), /affordable/);
+    }
+  }
 });

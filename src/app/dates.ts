@@ -407,24 +407,85 @@ export const DATE_IDEAS: DateIdea[] = [
     query: 'couples spa packages',
     emoji: '🧖',
   },
+  {
+    id: 'restaurant',
+    title: 'Dinner somewhere new',
+    description:
+      'Choose a restaurant neither of you has tried and make time to linger.',
+    interest: 'food',
+    cost: 'low',
+    distance: false,
+    query: 'affordable restaurants',
+    emoji: '🍽️',
+  },
 ];
+const COST_RANK = { free: 0, low: 1, medium: 2, high: 3 };
+function tailorVenue(idea: DateIdea, p: Preferences): DateIdea {
+  if (
+    !['coffee', 'restaurant'].includes(idea.id) ||
+    !['medium', 'high'].includes(p.budget)
+  )
+    return idea;
+  const high = p.budget === 'high';
+  return {
+    ...idea,
+    cost: high ? 'high' : 'medium',
+    title:
+      idea.id === 'coffee'
+        ? high
+          ? 'A special café date'
+          : 'Find your new favourite café'
+        : high
+          ? 'Make dinner an occasion'
+          : 'Dinner somewhere new',
+    description:
+      idea.id === 'coffee'
+        ? high
+          ? 'Look for a luxury hotel lounge or an upscale café. Check the menu before you go.'
+          : 'Find a specialty café and take your time over coffee and something sweet.'
+        : high
+          ? 'Look for fine dining or a tasting menu. Check the menu and reserve a table.'
+          : 'Find a sit-down restaurant for a relaxed dinner together.',
+    query:
+      idea.id === 'coffee'
+        ? high
+          ? 'upscale cafes luxury hotel afternoon tea lounges'
+          : 'specialty cafes coffee and brunch'
+        : high
+          ? 'fine dining restaurants tasting menus'
+          : 'casual dining sit down restaurants',
+  };
+}
 export function dateIdeas(p: Preferences) {
-  const ceiling = { free: 0, low: 1, medium: 2, high: 3, any: 3 }[p.budget];
-  return DATE_IDEAS.filter(
-    (idea) =>
-      idea.distance === p.distance &&
-      { free: 0, low: 1, medium: 2, high: 3 }[idea.cost] <= ceiling &&
-      (!p.interests.length || p.interests.includes(idea.interest)),
-  );
+  const ceiling = p.budget === 'any' ? 3 : COST_RANK[p.budget];
+  return DATE_IDEAS.map((idea) => tailorVenue(idea, p))
+    .filter(
+      (idea) =>
+        idea.distance === p.distance &&
+        COST_RANK[idea.cost] <= ceiling &&
+        (!p.interests.length || p.interests.includes(idea.interest)),
+    )
+    .sort((a, b) =>
+      p.budget === 'any'
+        ? 0
+        : Number(b.cost === p.budget) - Number(a.cost === p.budget) ||
+          COST_RANK[b.cost] - COST_RANK[a.cost],
+    );
 }
 export function dateSearchQuery(idea: DateIdea, p: Preferences) {
-  if (!idea.query) return '';
-  if (idea.cost === 'free') return idea.query;
-  if (p.budget === 'high' && idea.cost === 'high')
-    return 'premium ' + idea.query;
+  const tailored = tailorVenue(idea, p);
+  if (!tailored.query) return '';
+  if (tailored.cost === 'free') return tailored.query;
+  if (
+    ['coffee', 'restaurant'].includes(idea.id) &&
+    ['medium', 'high'].includes(p.budget)
+  )
+    return tailored.query;
+  if (p.budget === 'high' && tailored.cost === 'high')
+    return 'premium ' + tailored.query;
   return p.budget === 'low'
-    ? 'affordable ' + idea.query.replace(/^affordable /, '')
-    : idea.query;
+    ? 'affordable ' + tailored.query.replace(/^affordable /, '')
+    : tailored.query;
 }
 export function mapsLink(query: string, city: string) {
   return (

@@ -421,7 +421,7 @@ export async function handleApi(request: Request, env: Env) {
             )
             .slice(0, 6)
         : old.interests,
-      budget: ['free', 'low', 'any'].includes(body.budget)
+      budget: ['free', 'low', 'medium', 'high', 'any'].includes(body.budget)
         ? body.budget
         : old.budget,
       timezone: body.timezone ? timezone(body.timezone) : old.timezone,

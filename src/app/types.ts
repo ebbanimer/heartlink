@@ -5,7 +5,7 @@ export type Preferences = {
   partnerCity: string;
   distance: boolean;
   interests: string[];
-  budget: 'free' | 'low' | 'any';
+  budget: 'free' | 'low' | 'medium' | 'high' | 'any';
   timezone: string;
 };
 export type Reminder = {

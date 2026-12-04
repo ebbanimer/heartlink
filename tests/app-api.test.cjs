@@ -585,3 +585,15 @@ test('every interest has dates within a free budget locally and at a distance, w
   const free = dateIdeas({ ...p, budget: 'free' }).find((idea) => idea.query);
   assert.equal(dateSearchQuery(free, p), free.query);
 });
+
+test('date budgets support low, medium, high and unrestricted spending', () => {
+  const p = { ...DEFAULT_PREFERENCES, interests: [], distance: false };
+  const low = dateIdeas({ ...p, budget: 'low' });
+  const medium = dateIdeas({ ...p, budget: 'medium' });
+  const high = dateIdeas({ ...p, budget: 'high' });
+  assert.ok(low.every((idea) => ['free', 'low'].includes(idea.cost)));
+  assert.ok(medium.some((idea) => idea.cost === 'medium'));
+  assert.ok(medium.every((idea) => idea.cost !== 'high'));
+  assert.ok(high.some((idea) => idea.cost === 'high'));
+  assert.deepEqual(dateIdeas({ ...p, budget: 'any' }), high);
+});

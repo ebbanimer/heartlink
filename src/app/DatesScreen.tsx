@@ -39,7 +39,12 @@ export function Dates({ space }: { space: Space }) {
       <p className="hint">{T.dateHint}</p>
       <p className="hint" role="status">
         {ideas.length} {T.matchingIdeas} ·{' '}
-        {T.budgetLabels[s.preferences.budget]} ·{' '}
+        {
+          T.budgetLabels[
+            s.preferences.budget === 'free' ? 'low' : s.preferences.budget
+          ]
+        }{' '}
+        ·{' '}
         {s.preferences.interests.length
           ? s.preferences.interests
               .map(
@@ -67,7 +72,7 @@ export function Dates({ space }: { space: Space }) {
                     idea.interest as keyof typeof T.interestLabels
                   ]
                 }{' '}
-                · {T.budgetLabels[idea.cost]}
+                · {T.costLabels[idea.cost]}
               </small>
               <h2>{idea.title}</h2>
               <p>{idea.description}</p>
@@ -120,7 +125,13 @@ function PreferencesForm({
   space: Space;
   close: () => void;
 }) {
-  const [p, setP] = useState<Preferences>(space.state!.preferences);
+  const [p, setP] = useState<Preferences>({
+    ...space.state!.preferences,
+    budget:
+      space.state!.preferences.budget === 'free'
+        ? 'low'
+        : space.state!.preferences.budget,
+  });
   return (
     <form
       className="simple-card settings-form"

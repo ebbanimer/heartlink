@@ -4,7 +4,7 @@ export type DateIdea = {
   title: string;
   description: string;
   interest: string;
-  cost: 'free' | 'low' | 'any';
+  cost: 'free' | 'low' | 'medium' | 'high';
   distance: boolean;
   query?: string;
   emoji: string;
@@ -36,7 +36,7 @@ export const DATE_IDEAS: DateIdea[] = [
     description:
       'Visit a gallery. Choose the artwork that feels most like your partner.',
     interest: 'culture',
-    cost: 'any',
+    cost: 'medium',
     distance: false,
     query: 'art galleries',
     emoji: '🎨',
@@ -286,19 +286,142 @@ export const DATE_IDEAS: DateIdea[] = [
     query: 'public scenic viewpoints',
     emoji: '✨',
   },
+  {
+    id: 'cook-class',
+    title: 'Learn a dish together',
+    description: 'Book a cooking class and try a new cuisine.',
+    interest: 'food',
+    cost: 'medium',
+    distance: false,
+    query: 'couples cooking classes',
+    emoji: '🍳',
+  },
+  {
+    id: 'tasting-menu',
+    title: 'A special dinner for two',
+    description: 'Choose a tasting menu and make an evening of it.',
+    interest: 'food',
+    cost: 'high',
+    distance: false,
+    query: 'fine dining tasting menu',
+    emoji: '🍽️',
+  },
+  {
+    id: 'kayak',
+    title: 'A little adventure on the water',
+    description: 'Rent a kayak together and take a gentle route.',
+    interest: 'outdoors',
+    cost: 'medium',
+    distance: false,
+    query: 'kayak rental',
+    emoji: '🛶',
+  },
+  {
+    id: 'guided-adventure',
+    title: 'A guided outdoor escape',
+    description: 'Book a private guided excursion that suits your experience.',
+    interest: 'outdoors',
+    cost: 'high',
+    distance: false,
+    query: 'private guided outdoor tours',
+    emoji: '🏞️',
+  },
+  {
+    id: 'theatre',
+    title: 'A show and a conversation',
+    description: 'Pick a performance, then compare your favourite moments.',
+    interest: 'culture',
+    cost: 'medium',
+    distance: false,
+    query: 'theatre performances',
+    emoji: '🎭',
+  },
+  {
+    id: 'concert',
+    title: 'Make an evening of live music',
+    description: 'Choose a special concert with seats you can enjoy together.',
+    interest: 'culture',
+    cost: 'high',
+    distance: false,
+    query: 'concert tickets premium seats',
+    emoji: '🎶',
+  },
+  {
+    id: 'pottery',
+    title: 'Make something wonderfully imperfect',
+    description: 'Take a pottery workshop and keep each other’s creations.',
+    interest: 'creative',
+    cost: 'medium',
+    distance: false,
+    query: 'pottery workshops',
+    emoji: '🏺',
+  },
+  {
+    id: 'private-art',
+    title: 'Your own little art studio',
+    description: 'Book a private art lesson together.',
+    interest: 'creative',
+    cost: 'high',
+    distance: false,
+    query: 'private art lessons couples',
+    emoji: '🎨',
+  },
+  {
+    id: 'escape',
+    title: 'Solve it together',
+    description: 'Try an escape room and celebrate the clues you solve.',
+    interest: 'playful',
+    cost: 'medium',
+    distance: false,
+    query: 'escape rooms',
+    emoji: '🗝️',
+  },
+  {
+    id: 'experience',
+    title: 'A private playful experience',
+    description:
+      'Choose a private activity experience you have both wanted to try.',
+    interest: 'playful',
+    cost: 'high',
+    distance: false,
+    query: 'private activity experiences couples',
+    emoji: '🎯',
+  },
+  {
+    id: 'cinema',
+    title: 'A cinema date',
+    description: 'Choose a film and leave time for a walk afterwards.',
+    interest: 'relaxed',
+    cost: 'medium',
+    distance: false,
+    query: 'cinemas',
+    emoji: '🎬',
+  },
+  {
+    id: 'spa',
+    title: 'A slow spa afternoon',
+    description: 'Book a couples spa package and put your phones away.',
+    interest: 'relaxed',
+    cost: 'high',
+    distance: false,
+    query: 'couples spa packages',
+    emoji: '🧖',
+  },
 ];
 export function dateIdeas(p: Preferences) {
-  const ceiling = { free: 0, low: 1, any: 2 }[p.budget];
+  const ceiling = { free: 0, low: 1, medium: 2, high: 3, any: 3 }[p.budget];
   return DATE_IDEAS.filter(
     (idea) =>
       idea.distance === p.distance &&
-      { free: 0, low: 1, any: 2 }[idea.cost] <= ceiling &&
+      { free: 0, low: 1, medium: 2, high: 3 }[idea.cost] <= ceiling &&
       (!p.interests.length || p.interests.includes(idea.interest)),
   );
 }
 export function dateSearchQuery(idea: DateIdea, p: Preferences) {
   if (!idea.query) return '';
   if (idea.cost === 'free') return idea.query;
+  if (p.budget === 'high' && idea.cost === 'high')
+    return 'premium ' + idea.query;
   return p.budget === 'low'
     ? 'affordable ' + idea.query.replace(/^affordable /, '')
     : idea.query;

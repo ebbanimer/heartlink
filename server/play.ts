@@ -77,10 +77,6 @@ export async function handlePlay(
       throw new PlayError(
         'Connect your partner before starting a two-phone game.',
       );
-    const next = createPlay(body.gameId, body.category, now, {
-      missionHours: body.missionHours,
-      custom: body.custom,
-    });
     const old = await db
       .prepare(
         'SELECT id,version,data,game_id FROM play_sessions WHERE couple_id=? AND game_id=?',
@@ -92,6 +88,13 @@ export async function handlePlay(
         'A session is already open. Continue it or end it first.',
         409,
       );
+    const next = createPlay(body.gameId, body.category, now, {
+      excludeIds: old
+        ? (JSON.parse(old.data) as PlayData).deck.map((card) => card.id)
+        : [],
+      missionHours: body.missionHours,
+      custom: body.custom,
+    });
     let changes = 0;
     if (old) {
       const result = await db

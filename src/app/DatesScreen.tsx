@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { MapPin } from 'lucide-react';
 import { TEXT as T } from './copy';
-import { dateIdeas, mapsLink } from './dates';
+import { dateIdeas, mapsLink, dateSearchQuery } from './dates';
 import type { Space } from './useSpace';
 import type { Preferences } from './types';
 export function Dates({ space }: { space: Space }) {
@@ -37,6 +37,25 @@ export function Dates({ space }: { space: Space }) {
         />
       )}
       <p className="hint">{T.dateHint}</p>
+      <p className="hint" role="status">
+        {ideas.length} {T.matchingIdeas} ·{' '}
+        {T.budgetLabels[s.preferences.budget]} ·{' '}
+        {s.preferences.interests.length
+          ? s.preferences.interests
+              .map(
+                (id) => T.interestLabels[id as keyof typeof T.interestLabels],
+              )
+              .join(', ')
+          : T.allInterests}
+      </p>
+      {!ideas.length && (
+        <section className="simple-card">
+          <p>{T.noDateMatches}</p>
+          <button className="secondary" onClick={() => setPreferences(true)}>
+            {T.preferencesButton}
+          </button>
+        </section>
+      )}
       <div className="date-list">
         {ideas.map((idea) => (
           <article className="date-card" key={idea.id}>
@@ -56,7 +75,10 @@ export function Dates({ space }: { space: Space }) {
                 (ownCity ? (
                   <a
                     className="place-link"
-                    href={mapsLink(idea.query, ownCity)}
+                    href={mapsLink(
+                      dateSearchQuery(idea, s.preferences),
+                      ownCity,
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -73,7 +95,10 @@ export function Dates({ space }: { space: Space }) {
               {idea.query && idea.distance && otherCity && (
                 <a
                   className="place-link"
-                  href={mapsLink(idea.query, otherCity)}
+                  href={mapsLink(
+                    dateSearchQuery(idea, s.preferences),
+                    otherCity,
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

@@ -11,10 +11,10 @@ const { localDay, dailyQuestion, reminderDue, nextGame, winner } =
 const { EMPTY_GAME, DEFAULT_PREFERENCES } = loadTypeScript(
   path.resolve(__dirname, '../src/app/types.ts'),
 );
-const { dateIdeas, mapsLink } = loadTypeScript(
+const { dateIdeas, mapsLink, dateSearchQuery } = loadTypeScript(
   path.resolve(__dirname, '../src/app/dates.ts'),
 );
-const {fixture}=require('./helpers/spaceApi.cjs');
+const { fixture } = require('./helpers/spaceApi.cjs');
 
 test('real partner invite is single-use, two members are isolated, and tokens are only stored hashed', async () => {
   const f = fixture();
@@ -535,4 +535,53 @@ test('appreciation preferences belong to each person and daily completions do no
   } finally {
     f.db.close();
   }
+});
+
+test('every interest has dates within a free budget locally and at a distance, with no unrelated matches', () => {
+  for (const distance of [false, true]) {
+    for (const interest of [
+      'food',
+      'outdoors',
+      'culture',
+      'creative',
+      'playful',
+      'relaxed',
+    ]) {
+      const p = {
+        ...DEFAULT_PREFERENCES,
+        distance,
+        interests: [interest],
+        budget: 'free',
+      };
+      const ideas = dateIdeas(p);
+      assert.ok(ideas.length > 0, interest + ':' + distance);
+      assert.ok(
+        ideas.every(
+          (idea) =>
+            idea.cost === 'free' &&
+            idea.interest === interest &&
+            idea.distance === distance,
+        ),
+      );
+    }
+  }
+  const p = {
+    ...DEFAULT_PREFERENCES,
+    interests: ['food', 'culture'],
+    budget: 'low',
+  };
+  assert.ok(
+    dateIdeas(p).every(
+      (idea) =>
+        ['food', 'culture'].includes(idea.interest) && idea.cost !== 'any',
+    ),
+  );
+  const coffee = dateIdeas(p).find((idea) => idea.id === 'coffee');
+  assert.match(dateSearchQuery(coffee, p), /^affordable /);
+  assert.doesNotMatch(
+    dateSearchQuery(coffee, { ...p, budget: 'any' }),
+    /^affordable /,
+  );
+  const free = dateIdeas({ ...p, budget: 'free' }).find((idea) => idea.query);
+  assert.equal(dateSearchQuery(free, p), free.query);
 });

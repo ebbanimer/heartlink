@@ -1,3 +1,5 @@
+import { PartnerReady } from './play/PartnerReady';
+import { InvitePartner } from './InvitePartner';
 import { ThemeToggle } from './ThemeControls';
 import { useState } from 'react';
 import {
@@ -72,6 +74,15 @@ export function App() {
           </button>
         </div>
       )}
+      {space.state && (
+        <PartnerReady
+          space={space}
+          open={() => {
+            setTab(3);
+            setConversation(false);
+          }}
+        />
+      )}
       {space.state ? (
         <>
           <div className="connection">
@@ -84,6 +95,9 @@ export function App() {
             {!space.online && <WifiOff size={13} />}
           </div>
           <main>
+            {!space.demo && space.state.members.length < 2 && tab !== 4 && (
+              <InvitePartner space={space} />
+            )}
             {tab === 0 ? (
               conversation ? (
                 <Conversation close={() => setConversation(false)} />
@@ -166,8 +180,14 @@ function Onboarding({ space }: { space: Space }) {
       <div className="welcome-mark">
         <Heart size={48} />
       </div>
-      <h1>{T.welcome}</h1>
-      <p className="subtitle">{T.welcomeBody}</p>
+      <h1>
+        {mode === 'join'
+          ? T.joinTitle
+          : mode === 'restore'
+            ? T.restore
+            : T.signupTitle}
+      </h1>
+      <p className="subtitle">{mode === 'join' ? T.joinHelp : T.signupBody}</p>
       <div className="segments">
         {(['create', 'join'] as const).map((m) => (
           <button
@@ -218,10 +238,17 @@ function Onboarding({ space }: { space: Space }) {
           </label>
         )}
         <button className="primary" disabled={space.busy}>
-          {space.busy ? T.connecting : T.connect}
+          {space.busy
+            ? T.connecting
+            : mode === 'create'
+              ? T.create
+              : mode === 'join'
+                ? T.join
+                : T.restore}
           <ChevronRight size={17} />
         </button>
       </form>
+      <p className="hint">{T.signupPrivacy}</p>
       <button
         className="text-button"
         onClick={() => {

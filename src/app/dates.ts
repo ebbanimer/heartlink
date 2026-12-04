@@ -27,7 +27,7 @@ export const DATE_IDEAS: DateIdea[] = [
     interest: 'outdoors',
     cost: 'free',
     distance: false,
-    query: 'scenic park walk',
+    query: 'free public scenic park walks',
     emoji: '🌿',
   },
   {
@@ -87,7 +87,7 @@ export const DATE_IDEAS: DateIdea[] = [
     interest: 'relaxed',
     cost: 'free',
     distance: false,
-    query: 'sunset viewpoint',
+    query: 'public sunset viewpoints',
     emoji: '🌅',
   },
   {
@@ -157,7 +157,7 @@ export const DATE_IDEAS: DateIdea[] = [
     interest: 'relaxed',
     cost: 'free',
     distance: true,
-    query: 'things to do',
+    query: 'free things to do',
     emoji: '📍',
   },
   {
@@ -170,21 +170,138 @@ export const DATE_IDEAS: DateIdea[] = [
     distance: true,
     emoji: '🎲',
   },
+
+  {
+    id: 'pantry',
+    title: 'The pantry challenge',
+    description:
+      'Make a tasting plate with ingredients you already have. Rate each combination together.',
+    interest: 'food',
+    cost: 'free',
+    distance: false,
+    emoji: '🍽️',
+  },
+  {
+    id: 'photo-hunt',
+    title: 'A photo hunt for two',
+    description:
+      'Choose a colour. Take a walk and each capture five things in that colour.',
+    interest: 'playful',
+    cost: 'free',
+    distance: false,
+    query: 'public parks',
+    emoji: '📷',
+  },
+  {
+    id: 'home-tasting',
+    title: 'Two kitchens, one taste test',
+    description:
+      'Use three things already in your kitchens. Take turns describing them on a call while the other guesses.',
+    interest: 'food',
+    cost: 'free',
+    distance: true,
+    emoji: '🍽️',
+  },
+  {
+    id: 'postcards',
+    title: 'Postcards from your neighbourhoods',
+    description:
+      'On a walk, send each other three photos: a detail, a view and something surprising. Call to share the stories.',
+    interest: 'outdoors',
+    cost: 'free',
+    distance: true,
+    query: 'public walking trails',
+    emoji: '🌳',
+  },
+  {
+    id: 'story',
+    title: 'One story, two authors',
+    description:
+      'Take turns adding a sentence to a story about your imaginary next adventure.',
+    interest: 'creative',
+    cost: 'free',
+    distance: false,
+    emoji: '✍️',
+  },
+  {
+    id: 'dance',
+    title: 'Your living-room dance lesson',
+    description:
+      'Pick a free beginner tutorial and learn one short routine together.',
+    interest: 'playful',
+    cost: 'free',
+    distance: false,
+    emoji: '💃',
+  },
+  {
+    id: 'free-gallery',
+    title: 'An exhibition and a favourite',
+    description:
+      'Look for a free-entry exhibition. Each choose one piece and tell the other why.',
+    interest: 'culture',
+    cost: 'free',
+    distance: false,
+    query: 'free admission art exhibitions',
+    emoji: '🖼️',
+  },
+  {
+    id: 'bakery',
+    title: 'The shared pastry review',
+    description:
+      'Choose one pastry to split, then find a spot to sit and give it a dramatic review.',
+    interest: 'food',
+    cost: 'low',
+    distance: false,
+    query: 'affordable bakeries',
+    emoji: '🥐',
+  },
+  {
+    id: 'craft',
+    title: 'Make a little keepsake',
+    description:
+      'Use paper and supplies you already own to make each other a tiny keepsake.',
+    interest: 'creative',
+    cost: 'free',
+    distance: true,
+    emoji: '✂️',
+  },
+  {
+    id: 'quiet-call',
+    title: 'A quiet hour together',
+    description:
+      'Make your usual evening drink, read or draw on a call, then share one thought before saying goodnight.',
+    interest: 'relaxed',
+    cost: 'free',
+    distance: true,
+    emoji: '🫖',
+  },
+  {
+    id: 'stargaze',
+    title: 'A sky worth slowing down for',
+    description:
+      'Find a safe public spot, bring a layer and look for the first stars together.',
+    interest: 'relaxed',
+    cost: 'free',
+    distance: false,
+    query: 'public scenic viewpoints',
+    emoji: '✨',
+  },
 ];
 export function dateIdeas(p: Preferences) {
   const ceiling = { free: 0, low: 1, any: 2 }[p.budget];
   return DATE_IDEAS.filter(
     (idea) =>
       idea.distance === p.distance &&
-      { free: 0, low: 1, any: 2 }[idea.cost] <= ceiling,
-  )
-    .map((idea, index) => ({
-      idea,
-      index,
-      score: p.interests.includes(idea.interest) ? 1 : 0,
-    }))
-    .sort((a, b) => b.score - a.score || a.index - b.index)
-    .map((v) => v.idea);
+      { free: 0, low: 1, any: 2 }[idea.cost] <= ceiling &&
+      (!p.interests.length || p.interests.includes(idea.interest)),
+  );
+}
+export function dateSearchQuery(idea: DateIdea, p: Preferences) {
+  if (!idea.query) return '';
+  if (idea.cost === 'free') return idea.query;
+  return p.budget === 'low'
+    ? 'affordable ' + idea.query.replace(/^affordable /, '')
+    : idea.query;
 }
 export function mapsLink(query: string, city: string) {
   return (

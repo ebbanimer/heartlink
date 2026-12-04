@@ -419,6 +419,216 @@
       "locale": "en",
       "sensitivity": "light",
       "age": "all"
+    },
+    {
+      "id": "who-knows-preferences-9",
+      "category": "preferences",
+      "question": "My favourite way to celebrate a small win?",
+      "options": [
+        "A nice meal",
+        "A happy dance",
+        "Calling someone",
+        "A little gift"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-preferences-10",
+      "category": "preferences",
+      "question": "The weather I would pick for a day off?",
+      "options": [
+        "Sunny and warm",
+        "Cool and crisp",
+        "Rainy and cosy",
+        "Snowy and bright"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-preferences-11",
+      "category": "preferences",
+      "question": "The surprise I would enjoy most?",
+      "options": [
+        "An outing",
+        "A thoughtful note",
+        "My favourite food",
+        "Help with a chore"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-preferences-12",
+      "category": "preferences",
+      "question": "My ideal seat on a long journey?",
+      "options": ["Window", "Aisle", "Next to you", "Anywhere quiet"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-habits-9",
+      "category": "habits",
+      "question": "What do I reach for first in the morning??",
+      "options": ["Water", "My phone", "Coffee or tea", "The snooze button"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-habits-10",
+      "category": "habits",
+      "question": "How do I usually pack for a trip??",
+      "options": [
+        "Days ahead",
+        "The night before",
+        "Last minute",
+        "With a detailed list"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-habits-11",
+      "category": "habits",
+      "question": "What helps me switch off after work??",
+      "options": ["Movement", "A chat", "Quiet time", "Something funny"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-habits-12",
+      "category": "habits",
+      "question": "When choosing a restaurant I usually?",
+      "options": [
+        "Check the menu",
+        "Read reviews",
+        "Ask you",
+        "Try somewhere new"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-memories-9",
+      "category": "memories",
+      "question": "Which part of a shared trip do I remember best??",
+      "options": [
+        "The food",
+        "A funny mishap",
+        "The scenery",
+        "Our conversations"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-memories-10",
+      "category": "memories",
+      "question": "Which keepsake would I save first??",
+      "options": ["A photo", "A handwritten note", "A ticket", "A small gift"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-memories-11",
+      "category": "memories",
+      "question": "What would I most like to recreate together??",
+      "options": [
+        "Our first date",
+        "A favourite meal",
+        "A special trip",
+        "An ordinary happy day"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-memories-12",
+      "category": "memories",
+      "question": "Which memory makes me smile fastest??",
+      "options": [
+        "An inside joke",
+        "A kind surprise",
+        "A shared achievement",
+        "A spontaneous adventure"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-dreams-9",
+      "category": "dreams",
+      "question": "A skill I would love us to learn together?",
+      "options": ["Cooking", "Dancing", "A language", "A sport"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-dreams-10",
+      "category": "dreams",
+      "question": "My dream weekend escape would be?",
+      "options": ["A cabin", "A city", "The coast", "The mountains"],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-dreams-11",
+      "category": "dreams",
+      "question": "A future tradition I would choose?",
+      "options": [
+        "Sunday breakfasts",
+        "An annual trip",
+        "Monthly adventures",
+        "An evening walk"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
+    },
+    {
+      "id": "who-knows-dreams-12",
+      "category": "dreams",
+      "question": "What would I do with an unexpected free month??",
+      "options": [
+        "Travel",
+        "Make something",
+        "Rest and recharge",
+        "Learn something new"
+      ],
+      "version": 1,
+      "locale": "en",
+      "sensitivity": "light",
+      "age": "all"
     }
   ],
   "same-brain": [

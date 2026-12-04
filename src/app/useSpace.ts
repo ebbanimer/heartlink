@@ -170,6 +170,7 @@ export function useSpace(pollMilliseconds = 10000) {
               throw Error('Continue or end the open session first.');
             demoPlays.current[b.gameId] = {
               data: createPlay(b.gameId, b.category, now, {
+                excludeIds: old?.data.deck.map((card) => card.id),
                 missionHours: b.missionHours,
                 custom: b.custom,
               }),

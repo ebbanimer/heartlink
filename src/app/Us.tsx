@@ -1,33 +1,14 @@
 import { useState, type FormEvent } from 'react';
-import { Share2, Bell, Download, Check } from 'lucide-react';
+import { Bell, Download, Check } from 'lucide-react';
+import { InvitePartner } from './InvitePartner';
 import { TEXT as T } from './copy';
 import type { Space } from './useSpace';
 import { notificationSupport, subscribe, unsubscribe } from './push';
 export function Us({ space }: { space: Space }) {
   const s = space.state!,
-    [note, setNote] = useState(''),
     [deleting, setDeleting] = useState(false),
     [confirm, setConfirm] = useState(''),
     [showKey, setShowKey] = useState(false);
-  const link = space.invite
-    ? location.origin + location.pathname + '#join=' + space.invite
-    : '';
-  async function share() {
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: 'Join me on Heartlink', url: link });
-      } catch (e) {
-        if ((e as Error).name !== 'AbortError') setNote(T.shareFailed);
-      }
-    } else {
-      try {
-        await navigator.clipboard.writeText(link);
-        setNote(T.copied);
-      } catch {
-        setNote(T.copyFailed);
-      }
-    }
-  }
   function backup() {
     const blob = new Blob(
         [
@@ -55,54 +36,8 @@ export function Us({ space }: { space: Space }) {
           {s.members.length < 2 && <span>?</span>}
         </div>
         <h2>{s.members.map((m) => m.name).join(' & ')}</h2>
-        {s.members.length < 2 && (
-          <>
-            <p className="hint">{T.partnerPending}</p>
-            {space.invite ? (
-              <>
-                <label>
-                  {T.invite}
-                  <textarea
-                    readOnly
-                    rows={3}
-                    value={link}
-                    onFocus={(e) => e.target.select()}
-                  />
-                </label>
-                <small>{T.inviteNote}</small>
-                <button
-                  className="primary"
-                  onClick={() => {
-                    void share();
-                  }}
-                >
-                  <Share2 size={17} />
-                  {T.share}
-                </button>
-                <button
-                  className="text-button subtle"
-                  disabled={space.busy || !space.online}
-                  onClick={() => {
-                    void space.act('invite');
-                  }}
-                >
-                  {T.invitePartner}
-                </button>
-              </>
-            ) : (
-              <button
-                className="primary"
-                disabled={space.busy || !space.online}
-                onClick={() => {
-                  void space.act('invite');
-                }}
-              >
-                {T.invitePartner}
-              </button>
-            )}
-          </>
-        )}
       </section>
+      {!space.demo && s.members.length < 2 && <InvitePartner space={space} />}
       {space.demo ? (
         <section className="simple-card">
           <p className="hint">{T.noSync}</p>
@@ -121,11 +56,6 @@ export function Us({ space }: { space: Space }) {
         </section>
       ) : (
         <Reminder space={space} />
-      )}
-      {note && (
-        <p role="status" className="hint">
-          {note}
-        </p>
       )}
       {!space.demo && (
         <details className="account-details">
@@ -202,6 +132,7 @@ export function Us({ space }: { space: Space }) {
 }
 function Reminder({ space }: { space: Space }) {
   const s = space.state!,
+    [note, setNote] = useState(''),
     [weekday, setWeekday] = useState(s.reminder.weekday),
     [time, setTime] = useState(s.reminder.time),
     [zone, setZone] = useState(
@@ -209,7 +140,6 @@ function Reminder({ space }: { space: Space }) {
         ? s.reminder.timezone
         : Intl.DateTimeFormat().resolvedOptions().timeZone,
     ),
-    [note, setNote] = useState(''),
     [enabling, setEnabling] = useState(false);
   async function enable(e: FormEvent) {
     e.preventDefault();

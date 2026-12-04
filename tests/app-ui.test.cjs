@@ -53,7 +53,7 @@ test('hosted app starts with real connection choices and no invented linked part
   global.location = { protocol: 'https:', search: '', hash: '' };
   try {
     const html = renderToStaticMarkup(React.createElement(App));
-    assert.match(html, /Start our space/);
+    assert.match(html, /Sign me up/);
     assert.match(html, /Join my partner/);
     assert.match(html, /Reconnect with a key/);
     assert.doesNotMatch(html, /Emma|Sophie|Linked demo couple/);
@@ -61,7 +61,7 @@ test('hosted app starts with real connection choices and no invented linked part
     delete global.location;
   }
 });
-test('long-distance place searches use the authenticated partner’s city first, then the other city', () => {
+test('long-distance place searches use the authenticated partnerâ€™s city first, then the other city', () => {
   const html = renderToStaticMarkup(
     React.createElement(Dates, {
       space: { state: state(), online: true, busy: false },
@@ -72,7 +72,7 @@ test('long-distance place searches use the authenticated partner’s city first,
       html.indexOf('walkable%20parks%20in%20Paris'),
   );
   assert.match(html, /video call|call/);
-  assert.doesNotMatch(html, /A new café/);
+  assert.doesNotMatch(html, /A new cafÃ©/);
 });
 
 const { nextOccurrence, upcomingEvents, affectionAction } = load('calendar.ts');
@@ -120,4 +120,59 @@ test('preview uses Heartlink branding and keeps appreciation after the daily que
   } finally {
     delete global.location;
   }
+});
+
+test('an unpaired user can create or share a partner invitation from the main flow', () => {
+  const { InvitePartner } = load('InvitePartner.tsx');
+  global.location = { origin: 'https://heartlink.example', pathname: '/' };
+  try {
+    const space = { online: true, busy: false, invite: '' };
+    const empty = renderToStaticMarkup(
+      React.createElement(InvitePartner, { space }),
+    );
+    assert.match(empty, /Create partner invitation/);
+    assert.match(empty, /connect your two phones/);
+    const ready = renderToStaticMarkup(
+      React.createElement(InvitePartner, {
+        space: { ...space, invite: 'a'.repeat(64) },
+      }),
+    );
+    assert.match(ready, /https:\/\/heartlink.example\/#join=aaaa/);
+    assert.match(ready, /Share invite/);
+    assert.match(ready, /Copy invitation link/);
+    assert.match(ready, /24 hours/);
+  } finally {
+    delete global.location;
+  }
+});
+
+test('partner readiness and locked-answer alerts are visible without revealing their answer', () => {
+  const { PartnerReady } = load('play/PartnerReady.tsx');
+  const s = state();
+  s.playSessions = [
+    {
+      id: 'test-session',
+      gameId: 'who-knows',
+      status: 'waiting',
+      round: 0,
+      phase: 'answer',
+      ready: [true, false],
+      locked: [false, false],
+    },
+  ];
+  const render = () =>
+    renderToStaticMarkup(
+      React.createElement(PartnerReady, {
+        space: { state: s },
+        open: () => {},
+      }),
+    );
+  assert.match(render(), /Alex is ready for Who Knows Who/);
+  s.playSessions[0].status = 'playing';
+  s.playSessions[0].round = 2;
+  s.playSessions[0].locked = [true, false];
+  assert.match(render(), /Alex has answered/);
+  assert.doesNotMatch(render(), /choices|ownChoice/);
+  s.playSessions[0].status = 'completed';
+  assert.equal(render(), '');
 });

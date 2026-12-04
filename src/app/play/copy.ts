@@ -1,4 +1,8 @@
 export const PLAY = {
+  partnerReadyNotice: 'is ready for Who Knows Who!',
+  partnerAnsweredNotice: 'has answered. Your turn in Who Knows Who!',
+  openGame: 'Open games',
+  dismissNotice: 'Dismiss game notification',
   title: 'A little friendly competition.',
   intro: 'Pick something playful. Make a little time for two.',
   onePhone: 'One phone',

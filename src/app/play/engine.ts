@@ -14,6 +14,7 @@ export function createPlay(
   category: string,
   now: number,
   options: {
+    excludeIds?: string[];
     missionHours?: number;
     custom?: { question: string; options: string[] };
   } = {},
@@ -21,7 +22,12 @@ export function createPlay(
 ): PlayData {
   if (!['secret-mission', 'who-knows', 'same-brain'].includes(gameId))
     throw new PlayError('Unknown game.');
-  const deck = deckFor(gameId, category, random),
+  const shuffledDeck = deckFor(gameId, category, random);
+  const excluded = new Set(options.excludeIds ?? []);
+  const deck = [
+      ...shuffledDeck.filter((card) => !excluded.has(card.id)),
+      ...shuffledDeck.filter((card) => excluded.has(card.id)),
+    ],
     assigned = shuffled(missions, random);
   if (
     gameId !== 'secret-mission' &&

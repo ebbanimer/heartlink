@@ -183,3 +183,20 @@ test('simultaneous false starts do not award a point to another false starter', 
     { winner: null, reason: 'tie' },
   );
 });
+
+test('Who Knows Who rematches use six different questions in every theme', () => {
+  for (const category of ['preferences', 'habits', 'memories', 'dreams']) {
+    const first = createPlay('who-knows', category, 1000, {}, () => 0.4);
+    const ids = first.deck.map((card) => card.id);
+    const second = createPlay(
+      'who-knows',
+      category,
+      2000,
+      { excludeIds: ids },
+      () => 0.4,
+    );
+    assert.equal(second.deck.length, 6);
+    assert.ok(second.deck.every((card) => !ids.includes(card.id)));
+    assert.equal(new Set(second.deck.map((card) => card.id)).size, 6);
+  }
+});
